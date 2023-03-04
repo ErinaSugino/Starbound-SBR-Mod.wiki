@@ -7,8 +7,8 @@ _________
 This is the official wiki for `Sexbound Reborn`. It contains relevant information and guides for using and modifying the mod aswell as bundled information about the current and future development.
 
 ## Table of Contents
-- Usage
-    - Installation
+- [Usage](../Using-the-mod#usage)
+    - [Installation](../Using-the-mod#installation)
     - Configuration
 - [FAQ](../FAQ)
 - Development
