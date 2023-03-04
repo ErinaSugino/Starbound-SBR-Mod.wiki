@@ -204,19 +204,67 @@ For simplicity, make sure the files are `.ogg` files. Though .mp3 and .wav shoul
 </details>
 <details>
 <summary><h2>Emote Config</h2><br><i><b>sxb_plugin.emote.config</b> - The config for emotes during sex</i></summary>
-b
+
+This config mostly contains sensitive internal data that should not be messed with. Only changable setting is `talkingIsPriority`, a Boolean than can be either `true` or `false`. When enabled it means that - should the sextalk plugin be enabled - the talking animation overrides emotions. If disabled, emotions like, e.g., Ahegao continue playing even when the actor talks.
 </details>
 <details>
 <summary><h2>Lactate Config</h2><br><i><b>sxb_plugin.lactate.config</b> - The config for lactation mechanics</i></summary>
-b
+
+This plugin controls tiny particle effects originating from a female's actor nipples, indicating breast milk. There are continuous single pixel drops aswell as bigger bursts during climax.
+
+<details>
+<summary><h3>excludedSpecies</h3></summary>
+
+Values: List of text (`["value1", "value2", "value3"]`)
+
+If an actor is of a species defined in this list, they will not lactate no matter the conditions. The species name must be the same as their `.species` file.
+</details>
+<details>
+<summary><h3>nextBurstTime</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+Range of numbers defining how long it takes between lactation bursts during climax.
+</details>
+<details>
+<summary><h3>requiresPregnancy</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+This setting determines whether or not lactation only occurs while the character is pregnant, or anytime, and is obviously only for kink reasons.
+</details>
 </details>
 <details>
 <summary><h2>Moan Config</h2><br><i><b>sxb_plugin.moan.config</b> - The config for moan sound effects</i></summary>
-b
+
+This config solely consists of curcial internal settings that a normal user should not meddle with.
 </details>
 <details>
 <summary><h2>Income Config</h2><br><i><b>sxb_plugin.passiveincome.config</b> - The config for sexbux earnings</i></summary>
-b
+
+This plugin is responsible for gaining Sexbound's currency `sexbux` by simply having sex. In Sexbound Reborn this currency is needed to modify your character.
+
+<details>
+<summary><h3>rewardAmount</h3></summary>
+
+Values: Number <i>or</i> Number Range (`[min, max]`)
+
+This setting can either be a single number or a number range between which the reward amount will be chosen. Every now and then during sex this amount of the chosen currency will be awarded. Only full numbers, no decimals, obviously.
+</details>
+<details>
+<summary><h3>rewardCooldown</h3></summary>
+
+Values: Number or Number Range (`[min, max]`)
+
+This setting can either be a single number or a number range between which the cooldown will be chosen. This determines the cooldown between every instance of generating income during sex.
+</details>
+<details>
+<summary><h3>rewardCurrency</h3></summary>
+
+Values: Text or List of Text (`["value1", "value2", "value3"]`)
+
+This setting defines which currency or currencies will be awarded. Unless you have other mods adding more currencies, only available options are "sexbux" and "money".
+</details>
 </details>
 <details>
 <summary><h2>Pregnancy Config</h2><br><i><b>sxb_plugin.pregnant.config</b> - The config for everything around pregnancies</i></summary>
