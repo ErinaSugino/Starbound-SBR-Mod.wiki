@@ -119,7 +119,88 @@ This controls how much information is dumped into Starbound's log file. Levels a
 </details>
 <details>
 <summary><h2>Climax Config</h2><br><i><b>sxb_plugin.climax.config</b> - The config for the climax logic</i></summary>
-b
+
+The config file for the climax plugin - the part which controls everything related to an actor's ability to climax during sex.
+
+<details>
+<summary><h3>enableNPCAutoClimax</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+In the Sex UI a player can click on the climax bar for any actor to make them climax when the conditions are met. This setting controls whether or not NPCs are allowed to climax all by themselves, even without a player to control them. <b>Note: When a player is present in the same sexnode, NPCs will never climax automatically.</b> If the pregnancy plugin is enabled, turning this off can prevent NPCs from repopulating uncontrollably.
+</details>
+<details>
+<summary><h3>enableMonsterAutoClimax</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Same setting as `enableNPCAutoClimax`, but for monsters. Sexbound Reborn generally supports sexual interaction for monster entities. However, without addon mods there is no interaction with monsters available in Sexbound Reborn by itself.
+</details>
+<details>
+<summary><h3>enableClimaxSounds</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Controls whether or not to play defined climax sound effects during climax or not. Configuring climax sound effects is done via the `sounds` setting further below.
+</details>
+<details>
+<summary><h3>enableClimaxParticles</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Controls whether or not to render climax particles flying from the genitals during climax or not.
+</details>
+<details>
+<summary><h3>enableSpawnLiquids</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+In addition to the merely visual particles, climax can also produce liquid drops in the game world. This setting controls whether to do this or not. This is obviously a feature solely for kinky unrealism, and you should turn it off if you don't want having to deal with draining rooms full of cum.
+</details>
+<details>
+<summary><h3>defaultIncrease</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+A range determining possible values for how fast the climax bar of an actor fills during sex by default. This may be multiplied depending on the position and role of the actor in it.
+</details>
+<details>
+<summary><h3>defaultDecrease</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+A range determining possible values for how fast the climax bax of an actor empties while idling.
+</details>
+<details>
+<summary><h3>drainMultiplier</h3></summary>
+
+Values: Number (`0.1 - 20`)
+
+This values determines who many climax points an actor loses per second while climaxing. A climax continues for as long as the climax points are >0, so making this setting smaller results in longer climaxes and vice versa.
+</details>
+<details>
+<summary><h3>arousalPenalty</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+A range of possible numbers determining how many arousal points an actor loses when climaxing. When a horny NPC's arousal reaches 0 they leave and return to their normal life. The lower these values, the more often they can climax before leaving. Keep in mind that these values are doubled when using special climax, and that NPCs can never leave while a climax is still going on, unless their timer runs out. (Safety fallback to not lock them forever into a sexnode.)
+</details>
+<details>
+<summary><h3>shotCooldown</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+This setting defines a range of numbers for how many seconds delay there is between individual bursts during climax. If `enableSpawnLiquids` is enabled, lower values result in more of a mess.
+</details>
+<details>
+<summary><h3>sounds</h3></summary>
+
+Values: List of text (`["value1", "value2", "value3"]`)
+
+This list defines all the sound files that may be used as sound effects for climax bursts. Values in the list are relative file paths based on Starbound's root directory.<br>
+Example: If you have a file at `.../SteamApps/common/Starbound/sfx/splurt.ogg` then you need to add `/sfx/splurt.ogg` to this list.<br>
+For simplicity, make sure the files are `.ogg` files. Though .mp3 and .wav should work too.
+</details>
 </details>
 <details>
 <summary><h2>Emote Config</h2><br><i><b>sxb_plugin.emote.config</b> - The config for emotes during sex</i></summary>
