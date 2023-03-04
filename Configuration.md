@@ -268,7 +268,141 @@ This setting defines which currency or currencies will be awarded. Unless you ha
 </details>
 <details>
 <summary><h2>Pregnancy Config</h2><br><i><b>sxb_plugin.pregnant.config</b> - The config for everything around pregnancies</i></summary>
-b
+
+This is one of the main modules, responsible for the major mechanic of reproduction. Sexbound Reborn greatly enhances this mechanic and therefor adds many more settings.
+
+<details>
+<summary><h3>enableFreeForAll</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+This setting is mainly just a debug option, as turning it on disabled any logical checks for pregnancies. When "Free for All" is enabled, anyone can impregnate everyone.
+</details>
+<details>
+<summary><h3>enableAsexualReproduction</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Turning this setting on allows characters to impregnate themselves. This, however, should not be possible in Sexbound Reborn without addon mods.
+</details>
+<details>
+<summary><h3>enableMultipleImpregnations</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+For obvious logical reasons an already pregnant character cannot become pregnant again before giving birth or abortion. This setting allows to bypass this check, allowing characters to become pregnant multiple times in succession. This is highly discouraged, as it can really mess with NPC reproduction and may bring pregnancy data into an unstable state - it's a legacy setting as multi-pregnancies will be reworked in the future.
+</details>
+<details>
+<summary><h3>enablePregnancyFetish</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Pregnant characters can still have sex. This setting determines if pregnant actors render a pregnant belly during sex or not. Showing the pregnant belly outside of sexnodes is currently not possible.
+</details>
+<details>
+<summary><h3>enableCompatibleSpeciesOnly</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Logically speaking, when cross-breeding vastly different inter-galactic species' not everyone is compatible to produce offspring. Who is compatible with whom can be configured by many means - species' are assigned a species type and species' of the same type are compatible partners. E.g. Apex and Human have the same type and impregnate eachother. Further below in the settings you can also define specific overrides.
+
+This setting can disable the compatibility check and make any species successfully impregnate any other species. Same species sex is always compatible.
+</details>
+<details>
+<summary><h3>compatibleSpecies</h3></summary>
+
+Values: Collection of lists of text (`{"fatherSpeciesName": ["motherSpeciesName1", "motherSpeciesName2"]}`)
+
+This table defines which species can impregnate which other species' independent of their species type. Species name "all" can be used as a placeholder for every species.
+</details>
+<details>
+<summary><h3>enablePregnancyHazards</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Sexbound Reborn added a negative pregnancy event called "Pregnancy Hazards", aiming to punish players taking pregnancies not serious enough. Logically speaking, not only isn't every intergalactic species genetically compatible with every other race, some of them have so vastly different biological traits that more severe effect can occur. Imagine a Floran, a plant-based lifeform, trying to breed with a Novakid, a gas-/star-based lifeform having extremely high body temperatures. If Pokemon taught us anything, fire is effective against grass and so it's safe to assume filling a pregnant Floran's womb with steaming hot Novakid cum can have lasting consequences.
+
+This setting enables the Pregnancy Hazards mechanic whereas unprotected climax into a pregnant partner can cause a forced abortion of said pregnancy.
+</details>
+<details>
+<summary><h3>pregnancyHazards</h3></summary>
+
+Values: Table of Number Tables (`{"climaxingSpeciesName": {"pregnantSpeciesName": Probability}}`, Probability `0.0 - 1.0`)
+
+This nested list defines the probability of a hazard abortion occuring per species combinations. Species name `"default"` is the placeholder for any species.<br>
+Example: `{"default": {"default": 0.1}}` Every species has a 10% chance to abort the pregnancy of any species on unprotected climax.
+Example: `{"novakid": {"default": 0.1, "floran": 0.2}}` A Novakid's cum has a general 10% chance and a 20% chance to abort a Floran's pregnancy.
+</details>
+<details>
+<summary><h3>stillbornChance</h3></summary>
+
+Values: Percentage Decimal (`0.0 - 1.0`)
+
+A setting defining a general chance for any birth failing.
+</details>
+<details>
+<summary><h3>useOSTimeForPregnancies</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Pregnancies take a certain duration, defined further down below, in days to complete. The time in days can either be interpreted as in-game days or real-life days. This setting defines if you want to use real-life days or not.
+</details>
+<details>
+<summary><h3>fertility</h3></summary>
+
+Values: Probability Decimal (`0.0 - 1.0`)
+
+When all other conditions are met for a potentially successful impregnation, this setting defines the final random chance for the attempted impregnation to succeed. This setting only affects Players as the mother.
+</details>
+<details>
+<summary><h3>fertilityNPC</h3></summary>
+
+Values: Probability Decimal (`0.0 - 1.0`)
+
+Like above, this setting defines the final random chance for an impregnation to succeed when a non-player entity is the mother. This seperate setting exists because depending on `enablePeriodCycle` players can have different pregnancy conditions than NPCs, making it more common for NPCs to get pregnant than players. This settings lets you tweak NPCs individually. Depending on the configured arousal gain and loss of NPCs you might want to tweak this setting in order to balance NPC reproduction.
+</details>
+<details>
+<summary><h3>fertilityMult</h3></summary>
+
+Values: Number (`0.1 - 10`)
+
+Sexbound Reborn adds new utility items, including the Fertility Pill. This item, when used, temporarily boosts the fertility chance. This setting sets the multiplier applied to the fertility chance of the mother during climax.
+</details>
+<details>
+<summary><h3>termisterCount</h3></summary>
+
+Values: Number (`>0`)
+
+Legacy value 1 to configure the length of pregnancies. Will be removed in the future. This is the number of time a value from `trimesterLength` is rolled to calculate a pregnancy's duration.
+</details>
+<details>
+<summary><h3>trimesterLength</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+Legacy value 2 to configure the length of pregnancies. Will be reworked in the future. This is the range of days for how long a single trimester of the pregnancy can take.
+</details>
+<details>
+<summary><h3>enablePeriodCycle</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Sexbound Reborn introduces a new, realistic ovulation cycle mechanic for players. With this mechanic activated, pregnancy can only occur during the ovulation period, a timespan of one ingame day with a delay of some days. If not, impregnation can occur during any climax like before. This setting toggles this mechanic.
+</details>
+<details>
+<summary><h3>periodCycleLength</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+Range of in-game days that the delay between ovulation days can take, if `enablePeriodCycle` is activated. Keep in mind, besides the Fertility Pill Sexbound Reborn also adds the Hyperfertility Pill, a somewhat debug item that guarantees impregnation for a short duration. Using the Hyperfertility Pill also skips the ovulation cycle and triggers the ovulation day immediately.
+</details>
+<details>
+<summary><h3>legacyInfinitePregnancyTest</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Sexbound Reborn changed it so that pregnancy tests are non-reusable items, while also adding the container item "Box of Pregnancy Tests" containing up to 10 pregnancy tests to accomodate for the increased usage. If you want to revert the feature to be like in Original Sexbound where a single Pregnancy Test is infinitely reusable, turn this setting on.
+</details>
 </details>
 <details>
 <summary><h2>Sextalk Config</h2><br><i><b>sxb_plugin.sextalk.config</b> - The config for dirty talk dialogue</i></summary>
