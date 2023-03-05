@@ -5,9 +5,9 @@
 &emsp;&emsp;<a href="./Configuration">Configuration</a>
 </details>
 <p>&nbsp;&nbsp;&nbsp;<a href="./FAQ">FAQ</a></p>
-<details><summary>Development</summary>
-&emsp;&emsp;Original vs. Reborn<br>
-&emsp;&emsp;Roadmap
+<details><summary><a href="./Development">Development</a></summary>
+&emsp;&emsp;<a href="./Development#original-vs-reborn---v10">Original vs. Reborn</a><br>
+&emsp;&emsp;<a href="./Development#roadmap">Roadmap</a>
 </details>
 <p>&nbsp;&nbsp;&nbsp;Guides</p>
 </div>
