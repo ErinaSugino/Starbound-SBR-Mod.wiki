@@ -11,7 +11,7 @@ This is the official wiki for `Sexbound Reborn`. It contains relevant informatio
     - [Installation](./Using-the-mod#installation)
     - [Configuration](./Configuration)
 - [FAQ](./FAQ)
-- Development
-    - Original vs. Reborn
-    - Roadmap
+- [Development](./Development)
+    - [Original vs. Reborn](./Development#original-vs-reborn---v10)
+    - [Roadmap](./Development#roadmap)
 - Guides
