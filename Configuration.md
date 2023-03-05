@@ -406,9 +406,41 @@ Sexbound Reborn changed it so that pregnancy tests are non-reusable items, while
 </details>
 <details>
 <summary><h2>Sextalk Config</h2><br><i><b>sxb_plugin.sextalk.config</b> - The config for dirty talk dialogue</i></summary>
-b
+
+This plugin is responsible for the actors having dirty talk during sex.
+
+<details>
+<summary><h3>cooldown</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+This setting defines the range of seconds between lines of dialogue that an actor says.
+</details>
+<details>
+<summary><h3>roleplayMode</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Sexbound Reborn changed it so that players, too, have sextalk. However, this might be immersion breaking in multiplayer when two players interact with eachother. This setting turns off sextalk when only players are in the sexnode.
+</details>
 </details>
 <details>
 <summary><h2>Subgender Config</h2><br><i><b>sxb_plugin.subgender.config</b> - The config for everything around sub-genders</i></summary>
-b
+
+This plugin is a fully reworked continuation of the old "futanari" plugin, responsible for managing dynamic sub-gender changes at runtime. When enabled, it allows applying main gender restrictions to sub-genders (e.g. only females can become futanari), and temporarily changing an entity's sub-gender based on a status effect applied. While these settings are mostly relevant for modders, you can try and fiddle around with it if you want  to add your own sub-genders.
+
+<details>
+<summary><h3>genderLimitations</h3></summary>
+
+Values: Table of genders (`{"subGender": "requiredMainGender"}`)
+
+This setting defines which sub-genders require a specific main gender to be applied.
+</details>
+<details>
+<summary><h3>statuseffects</h3></summary>
+
+Values: Table of sub-gender lists (`{"statusName": ["subGender1", "subGender2"]}`)
+
+This setting defines statuses that, when applied (e.g. by compatible clothing with sexbound-related effects), temporarily change the sub-gender of an entity.
+</details>
 </details>
