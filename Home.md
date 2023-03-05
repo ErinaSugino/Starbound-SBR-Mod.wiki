@@ -9,7 +9,7 @@ This is the official wiki for `Sexbound Reborn`. It contains relevant informatio
 ## Table of Contents
 - [Usage](./Using-the-mod#usage)
     - [Installation](./Using-the-mod#installation)
-    - Configuration
+    - [Configuration](./Configuration)
 - [FAQ](./FAQ)
 - Development
     - Original vs. Reborn
