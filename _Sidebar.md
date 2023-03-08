@@ -9,5 +9,7 @@
 &emsp;&emsp;<a href="./Development#original-vs-reborn---v10">Original vs. Reborn</a><br>
 &emsp;&emsp;<a href="./Development#roadmap">Roadmap</a>
 </details>
-<p>&nbsp;&nbsp;&nbsp;Guides</p>
+<details><summary>Guides</summary>
+&emsp;&emsp;<a href="./UI-explained">The UI explained</a>
+</details>
 </div>
