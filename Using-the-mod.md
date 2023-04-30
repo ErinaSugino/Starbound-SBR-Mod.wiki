@@ -6,12 +6,12 @@ The `pak-ed` version is the standard version to be used by most users. The entir
 **This version is the best for normal users.**<br>
 In addition to the .pak containing the mod itself, the .zip file contains another folder. This second folder contains a secondary "mod" which gives readable editing access to Sexbound Reborn's `config files`. This addition is only necessary when you want to change SBR's configuration and will only work when used alongside SBR itself.
 
-**In order to install the pak-ed version, move the `.zip` into your Starbound mod folder (`.../SteamFolder/SteamApps/common/Starbound/mods`) and select `extract here`.**
+**In order to install the pak-ed version, move the `.zip` into your Starbound mod folder (`.../SteamFolder/SteamApps/common/Starbound/mods`) and select `extract here`. You should now have a folder `sexbound` in there; You can rename that to include a version number if you want to keep track.**
 
 The `source` version contains the mod as-is - all source assets in readable form in just a plain folder. This increases file sizes and loading times, however gives detailed insight and access to the mod in order to understand or modify it.<br>
 **This version is the best for developers.**
 
-**In order to install the source version, move the `.zip` into your Starbound mod folder (`.../SteamFolder/SteamApps/common/Starbound/mods`) and select `extract files`.**
+**In order to install the source version, move the `.zip` into your Starbound mod folder (`.../SteamFolder/SteamApps/common/Starbound/mods`) and select `extract here`. You should now have a .pak file and a folder named `sexbound-reborn-config` in there.**
 
 ## Troubleshooting
 When following the above instructions always make sure that the file structure in your mods folder stays consistent. Starbound only cares for folders and `.pak` files inside `.../mods`. For a `mod folder` to be properly recognized it cannot be nested. Make sure the mod's `_metadata` file is located at `.../mods/<modname>/_metadata`.
