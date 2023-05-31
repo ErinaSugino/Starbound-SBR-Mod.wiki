@@ -16,3 +16,5 @@ This is the official wiki for `Sexbound Reborn`. It contains relevant informatio
     - [Roadmap](./Development#roadmap)
 - Guides
     - [The UI explained](./UI-explained)
+<br>-----------------------
+    - [Modding: Translations](./Modding:-Translations)
