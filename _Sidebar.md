@@ -10,8 +10,10 @@
 &emsp;&emsp;<a href="./Development#roadmap">Roadmap</a>
 </details>
 <details><summary>Guides</summary>
+&emsp;&emsp;<a href="./Advanced-Troubleshooting">Advanced Troubleshooting</a><br>
+&emsp;&emsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;<br>
 &emsp;&emsp;<a href="./UI-explained">The UI explained</a><br>
-&emsp;&emsp;--------------------<br>
+&emsp;&emsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;<br>
 &emsp;&emsp;<a href="./Modding:-Translations">Modding: Translations</a>
 </details>
 </div>
