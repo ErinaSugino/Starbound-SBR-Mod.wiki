@@ -16,6 +16,8 @@ The `source` version contains the mod as-is - all source assets in readable form
 ## Troubleshooting
 When following the above instructions always make sure that the file structure in your mods folder stays consistent. Starbound only cares for folders and `.pak` files inside `.../mods`. For a `mod folder` to be properly recognized it cannot be nested. Make sure the mod's `_metadata` file is located at `.../mods/<modname>/_metadata`.
 
+For way more detailed troubleshooting of all the common user errors so you don't annoy the people with the 100th report of "stuff not working, why?", look into the [Advanced Troubleshooting Guide](Advanced-Troubleshooting).
+
 ## Upgrading from Original Sexbound
 Theoretically Sexbound Reborn was developed as a new version of Sexbound. Which means that old data structures from the original mod attempt to be converted to the new data format of Reborn, and hence old savegames should be able to be used continously.
 
