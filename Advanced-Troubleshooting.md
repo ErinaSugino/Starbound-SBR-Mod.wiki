@@ -48,8 +48,6 @@ If that however isn't it, and there is stuff still broken - potentially evident 
 Answer the following question: Do you use `Naturally Horny`, `Sexbound Extended Dialogue` or `Alluring Toys Co.`?<br>
 Delete them. Now. The mods are literally fully integrated into SBR. Adding them adds nothing to the game. However, *removing* them makes your game run good.
 
-Still not it? Maybe you're having mods like `Fuchsia the Floran Slut` or even more ancient relics like `Frisky Felin Dancer` lying around. While there always is a chance that someone, somewhere out there updated and fixed these mods and you have exclusive access to the private build I don't know of; you wouldn't be here complaining if something wasn't wrong, and those mods are the most likely culprits. Get rid of them, and if it works then - congratulations!
-
 Your world is crashing randomly, throwing you back to your ship? Do you happen to have installed some of the **Alternative extensions to Teratophilia**? Something something Terramons? You should look up in the forum threads for these mods, because at least one of them is widely known to cause this error, which however can be fixed by an unofficial patch. (However if you got this far, I won't slap you for just opening a thread to ask for help yourself.)
 
 ## Step 4 - Mom, It Still No Worky
