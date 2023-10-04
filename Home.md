@@ -18,6 +18,7 @@ This is the official wiki for `Sexbound Reborn`. It contains relevant informatio
     - [Advanced Troubleshooting](./Advanced-Troubleshooting)
 <br>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
     - [The UI explained](./UI-explained)
+    - [Mechanics explained](./Mechanics-explained)
 <br>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
     - [Modding: Basics](./Modding:-Basics)
     - [Modding: Translations](./Modding:-Translations)
