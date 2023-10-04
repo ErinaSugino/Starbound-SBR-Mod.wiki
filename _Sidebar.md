@@ -14,6 +14,8 @@
 &emsp;&emsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;<br>
 &emsp;&emsp;<a href="./UI-explained">The UI explained</a><br>
 &emsp;&emsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;<br>
-&emsp;&emsp;<a href="./Modding:-Translations">Modding: Translations</a>
+&emsp;&emsp;<a href="./Modding:-Basics">Modding: Basics</a><br>
+&emsp;&emsp;<a href="./Modding:-Translations">Modding: Translations</a><br>
+&emsp;&emsp;<a href="./Modding:-POV">Modding: POV Module</a>
 </details>
 </div>
