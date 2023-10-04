@@ -19,4 +19,6 @@ This is the official wiki for `Sexbound Reborn`. It contains relevant informatio
 <br>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
     - [The UI explained](./UI-explained)
 <br>&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+    - [Modding: Basics](./Modding:-Basics)
     - [Modding: Translations](./Modding:-Translations)
+    - [Modding: POV Module](./Modding:-POV)
