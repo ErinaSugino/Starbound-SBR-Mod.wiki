@@ -32,7 +32,7 @@ I worked on version 1.0 for SBR with the intend to make the three biggest still 
 <details><summary><h3>Actors are not doing anything, is this broken?<h3></summary>
 Let me guess - you freshly installed SBR for the first time, wanted to test if everything works, got an NPC into a node by whatever means available, joined said node yourself - and opposite to your expectations of seeing some hot action, nothing happens. Both characters just... stand there, akwardly staring at each other. Don't worry, this isn't a bug; It's a feature!
 <br><br>
-No, seriously. Everything is working as intended. The reason nothing is happening <i>until you manually choose a position</i> is because idling has been upgraded to a proper state. In original SxB, the state logic was simple: 1 actor - idle state. 2 or more actors - sex state. This, however, makes it physically impossible to implement 1 actor animations, like masturbation, which is something that's currently worked on. So idling was upgraded to a state. You can go back to idling anytime py pressing the center "pause" button, which let's climax points decrease. When a position you are currently in becomes unavailable (e.g. it's a 2 actor only position and a 3rd person joins) you also go back to idling, just like you start out in idling when first joining a node. This gives you full control over which position you want to do it in - and enough time to check which positions actually are currently available.
+No, seriously. Everything is working as intended. The reason nothing is happening <i>until you manually choose a position</i> is because idling has been upgraded to a proper state. In original SxB, the state logic was simple: 1 actor - idle state. 2 or more actors - sex state. This, however, makes it physically impossible to implement 1 actor animations, like masturbation, which is something that's currently worked on. So idling was upgraded to a state. You can go back to idling anytime by pressing the center "pause" button, which let's climax points decrease. When a position you are currently in becomes unavailable (e.g. it's a 2 actor only position and a 3rd person joins) you also go back to idling, just like you start out in idling when first joining a node. This gives you full control over which position you want to do it in - and enough time to check which positions actually are currently available.
 </details>
 
 <details><summary><h3>What about Sexbound Defeat?</h3></summary>
@@ -44,10 +44,10 @@ If your question instead is "will it ever be fixed/made compatible/magically wor
 <details><summary><h3>Pregnancies don't work</h3></summary>
 Oh but they do. You probably just watched too much Hentai and now think that fertilization is a state of mind, controllable purely at the woman's discretion. Bad news kid, SBR praises itself in immersive pseudo-realism, which means pregnancies are vaguely as much a pain to control as in real life.
 <br><br>
-If you want to know more, read the [Mechanics Explained Guide](./Mechanics-explained).
+If you want to know more, read the <a href="./Mechanics-explained">Mechanics Explained Guide</a>.
 </details>
 
 
 <details><summary><h3>It doesn't work</h3></summary>
-[Advanced Troubleshooting Guide](./Advanced-Troubleshooting). No brain, no support.
+<a href="./Advanced-Troubleshooting">Advanced Troubleshooting Guide</a>. No brain, no support.
 </details>
