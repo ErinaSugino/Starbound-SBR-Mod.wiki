@@ -32,6 +32,11 @@ An update further focusing on pregnancies and everything that comes beyond.
 - Reworked pregnancy management system to enable different types of pregnancies
 - Potential StarExtensions integration for better features
 </details>
-<details><summary><h2>V1.2</h2>&emsp;-&emsp;To be announced</summary>
+<details><summary><h2>V1.2</h2>&emsp;-&emsp;<i>Big Talk</i></summary>
 
+An update focusing on reworking the sextalk system and actor assembly.
+- Rework of the sextalk system to let actors talk in a more managed way
+- Rework of the sextalk dialogue file structure to allow for easier editing
+- Rework of the sextalk dialogue file structure to enable dialogue for all scenarios
+- Rework of the actor assembly procress to allow for custom offsets on parts, e.g. to allow for non humanoid races to be supported
 </details>
