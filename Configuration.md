@@ -77,13 +77,13 @@ Controls whether or not you want custom music to play while lounging in a sexnod
 Values: List of text (`["value1", "value2", "value3"]`)
 
 A list containing the file path of the sound file relative to Starbound's root folder. You can just add your own if you want.<br>
-Example: If you have file located in `.../SteamApps/common/Starbound/music/coolMusic.ogg`, you want to add `/music/coolMusic.ogg` to this list.<br>
+Example: If you have a file located in `.../SteamApps/common/Starbound/music/coolMusic.ogg`, you want to add `/music/coolMusic.ogg` to this list.<br>
 For simplicity make sure it is a `.ogg` file, but .mp3 and .wav should work too.
 </details>
 <details>
 <summary><h3>subGenderList</h3></summary>
 
-Values: Gender Object (`{"parameter1": "value1", "parameter2": "value2"}`)
+Values: List of Gender Objects (`[{"parameter1": "value1", "parameter2": "value2"}, {...}, {...}]`)
 
 This list determines which sub-genders the game recognizes, and which body traits these genders have. Sub-genders are a way to change sexual properties of a character beyond just choosing "male" or "female" on character creation. The name is the one with which the sub-gender is registered in-game, and available for selection in the Sexbound Customizer interface.
 
@@ -94,7 +94,8 @@ Every gender object needs the 5 properties "name", "canOvulate", "canProduceSper
 
 Values: Number Range (`[min, max]`)
 
-A range of numbers between which an entity's arousal naturally increases over time. Values are in "points of arousal per second". At 100 points of arousal a NPC becomes horny and seeks out sexual interaction.
+A range of numbers between which an entity's arousal naturally increases over time. Values are in "points of arousal per second". At 100 points of arousal an NPC becomes horny and seeks out sexual interaction. This range can be changed at any time, but a given entity will always choose the same percentage within this range base on it's seed.
+E.g., an NPCs seed results in the randomly chosen percentage to be 50%. If the arousal gain is 1 - 2, this NPC will have an arousal gain of 1.5. Change the range to 0.1 - 0.2, it will be 0.15. This way, it stays consistent per entity.
 </details>
 <hr>
 <h3>Category: Actor</h3>
@@ -115,7 +116,32 @@ This disables the emote module, and hence the entire mechanic to change facial e
 <hr>
 <h3>Category: Log</h3>
 
-This controls how much information is dumped into Starbound's log file. Levels are "Error", "Warn", "Info" and "Debug", all of which are Booleans that have to be either `true` or `false`. Turning of Error makes no sense. Turning off Warn reduces the logging to only the most severe of errors that break the mod. Enabling Info and Debug level logging will increase the log size immensely and should only be done when you are asked to do so for debugging purposes, or want to debug things yourself.
+This controls how much information is dumped into Starbound's log file. Levels are "Error", "Warn", "Info", "Debug" and "Behavior", all of which are Booleans that have to be either `true` or `false`. Turning off Error makes no sense. Turning off Warn reduces the logging to only the most severe of errors that break the mod. Enabling Info and Debug level logging will increase the log size immensely and should only be done when you are asked to do so for debugging purposes, or want to debug things yourself. Turning on Behavior level will spam the log incredibly, as every NPC in range will potentially create several lines of logging data per tick every tick. Only ever turn this on when you are asked to for the purpose of debugging broken NPC behavior! Leaving this on while playing can easily create several MB large log files. Currently only SBRs arousal and overwritten conversation behavior have logging capabilities.
+
+<hr>
+<h3>Category: Behavior</h3>
+<details>
+<summary><h3>multiplier</h3></summary>
+
+Values: Object (`{"parameter1": value1, "parameter2": value2, ...}`)
+
+SBR 1.1 reworked the behavior for NPCs when they are aroused and look for a sexnode to enter. Instead of just taking the nearest one, the NPC communicates with every available sexnode in range to determine how well the actor would fit in there and then chooses the "best" one based on a numeric index returned by the node. This index is calculated based on a few different criteria, and this setting determines the weight for each criteria (i.e. how much the criterium score is multiplied by). The following criteria are available:
+- `incest` - The score added (or subtracted) if a family member is already in the node. Score of 0 - 3 based on if they're unrelated, half-siblings, blood-siblings or parent-child. (Default multiplier: -1)
+- `twoactor` - Gives a bonus of 1 if there is only one actor in the node currently, as the most interaction is available for two actors. (Default multiplier: 1)
+- `gender` - Gives a bonus of 1 whether between the checking NPC and the actor(s) in the node one has a penis and the other a vagina. (Default multiplier: 1)
+- `compatible` - Gives a bonus of 1 when the checking NPC and the actor(s) in the node can successfully have a child, based on the pregnancy settings. (Default multiplier: 1)
+
+Nodes start with a score of 10. Every final score below 10 makes the node less interesting than an empty one. Every score of 0 or lower makes the node being fully ignored.
+</details>
+<details>
+<summary><h3>allowIncest</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Determines if incest is even allowed for NPCs to consider. Turning this to `false` will make every checked sexnode immediately return a score of 0 when a family member is detected.
+**Note:** This solely affects NPC behavior, i.e. what they themselves choose to do when aroused. The player can still join a sexnode with a family member.
+**Note:** Because of the above, disallowing incest in the behavior does not affect the incest penalty given to the birthrate of incest babies. Even with this set to `false`, you can still get a family member pregnant, which will apply a 12.5 - 50% penalty to the successrate of your pregnancy!
+</details>
 </details>
 <details>
 <summary><h2>Climax Config</h2><br><i><b>sxb_plugin.climax.config</b> - The config for the climax logic</i></summary>
@@ -137,6 +163,13 @@ Values: Boolean (`true` or `false`)
 Same setting as `enableNPCAutoClimax`, but for monsters. Sexbound Reborn generally supports sexual interaction for monster entities. However, without addon mods there is no interaction with monsters available in Sexbound Reborn by itself.
 </details>
 <details>
+<summary><h3>prioritizePlayer</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+On common request, this setting re-introduces NPC/monster auto-climax even in the presence of a player. If this is set to true, SBR 1.0 behavior is in play whereas NPCs/monster never automatically climax for as long as a (non-defeated) player is in the node. Turn this to false in order to make the "enableXXXAutoClimax" setting to take priority regardless, enabling NPCs/monsters to automatically climax even with a player in the node.
+</details>
+<details>
 <summary><h3>enableClimaxSounds</h3></summary>
 
 Values: Boolean (`true` or `false`)
@@ -155,7 +188,7 @@ Controls whether or not to render climax particles flying from the genitals duri
 
 Values: Boolean (`true` or `false`)
 
-In addition to the merely visual particles, climax can also produce liquid drops in the game world. This setting controls whether to do this or not. This is obviously a feature solely for kinky unrealism, and you should turn it off if you don't want having to deal with draining rooms full of cum.
+In addition to the merely visual particles, climax can also produce liquid drops in the game world. This setting controls whether to do this or not. This is obviously a feature solely for kinky unrealism, and you should turn it off if you don't want to have to deal with draining rooms full of cum.
 </details>
 <details>
 <summary><h3>defaultIncrease</h3></summary>
@@ -176,7 +209,7 @@ A range determining possible values for how fast the climax bax of an actor empt
 
 Values: Number (`0.1 - 20`)
 
-This values determines who many climax points an actor loses per second while climaxing. A climax continues for as long as the climax points are >0, so making this setting smaller results in longer climaxes and vice versa.
+This values determines how many climax points an actor loses per second while climaxing. A climax continues for as long as the climax points are >0, so making this setting smaller results in longer climaxes and vice versa.
 </details>
 <details>
 <summary><h3>arousalPenalty</h3></summary>
@@ -191,6 +224,41 @@ A range of possible numbers determining how many arousal points an actor loses w
 Values: Number Range (`[min, max]`)
 
 This setting defines a range of numbers for how many seconds delay there is between individual bursts during climax. If `enableSpawnLiquids` is enabled, lower values result in more of a mess.
+</details>
+<details>
+<summary><h3>enableInflation</h3></summary>
+
+Values: Boolean (`true` or `false`)
+
+Toggles the cum inflation mechanic. When enabled, actors can get to a point where they display the pregnant belly sprite even without a pregnancy after several successive climaxes inside of them, indicating that their belly is inflated by all the cum inside. Merely visual, kinky purposes only. State is only tracked for as long as the actor does not leave the node.
+</details>
+<details>
+<summary><h3>dripRate</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+A range of numbers between which the rate at which cum drips out of an actor during non-penetrative positions is randomly chosen. The logic itself is more complicated and relative to the amount of cum stored (more = stronger drip), but generally higher number mean faster emptying.
+</details>
+<details>
+<summary><h3>dripSpeed</h3></summary>
+
+Values: Number (`0.1 - 10`)
+
+Base interval in seconds between drip bursts during non-penetrative positions. As mentioned above, the combination of these two settings determines the final speed of deflation, and the actual speed/strength is relative to how much cum is stored. (more = stronger drip).
+</details>
+<details>
+<summary><h3>inflationRate</h3></summary>
+
+Values: Number (`0.01 - 1`)
+
+The amount of cum added to an actor's belly on each burst during climax. See `shotCooldown` above, as that directly affects the inflation speed in relation to this.
+</details>
+<details>
+<summary><h3>inflationThreshold</h3></summary>
+
+Values: Number (`1 - 100`)
+
+The threshold number where the actor switches to/from the pregnant belly sprite.
 </details>
 <details>
 <summary><h3>sounds</h3></summary>
@@ -210,7 +278,7 @@ This config mostly contains sensitive internal data that should not be messed wi
 <details>
 <summary><h2>Lactate Config</h2><br><i><b>sxb_plugin.lactate.config</b> - The config for lactation mechanics</i></summary>
 
-This plugin controls tiny particle effects originating from a female's actor nipples, indicating breast milk. There are continuous single pixel drops aswell as bigger bursts during climax.
+This plugin controls tiny particle effects originating from a female actor's nipples, indicating breast milk. There are continuous single pixel drops aswell as bigger bursts during climax.
 
 <details>
 <summary><h3>excludedSpecies</h3></summary>
@@ -254,7 +322,7 @@ This setting can either be a single number or a number range between which the r
 <details>
 <summary><h3>rewardCooldown</h3></summary>
 
-Values: Number or Number Range (`[min, max]`)
+Values: Number <i>or</i> Number Range (`[min, max]`)
 
 This setting can either be a single number or a number range between which the cooldown will be chosen. This determines the cooldown between every instance of generating income during sex.
 </details>
@@ -276,7 +344,7 @@ This is one of the main modules, responsible for the major mechanic of reproduct
 
 Values: Boolean (`true` or `false`)
 
-This setting is mainly just a debug option, as turning it on disabled any logical checks for pregnancies. When "Free for All" is enabled, anyone can impregnate everyone.
+This setting is mainly just a debug option, as turning it on disables any logical checks for pregnancies. When "Free for All" is enabled, anyone can impregnate anyone. *And we mean anyone*.
 </details>
 <details>
 <summary><h3>enableAsexualReproduction</h3></summary>
@@ -290,7 +358,7 @@ Turning this setting on allows characters to impregnate themselves. This, howeve
 
 Values: Boolean (`true` or `false`)
 
-For obvious logical reasons an already pregnant character cannot become pregnant again before giving birth or abortion. This setting allows to bypass this check, allowing characters to become pregnant multiple times in succession. This is highly discouraged, as it can really mess with NPC reproduction and may bring pregnancy data into an unstable state - it's a legacy setting as multi-pregnancies will be reworked in the future.
+For obvious logical reasons an already pregnant character cannot become pregnant again before giving birth or abortion. This setting allows to bypass this check, allowing characters to become pregnant multiple times in succession. This is highly discouraged, as it can really mess with NPC reproduction and may bring pregnancy data into an unstable state - it's a legacy setting as multi-baby pregnancies already exist as a new mechanic.
 </details>
 <details>
 <summary><h3>enablePregnancyFetish</h3></summary>
@@ -304,7 +372,7 @@ Pregnant characters can still have sex. This setting determines if pregnant acto
 
 Values: Boolean (`true` or `false`)
 
-Logically speaking, when cross-breeding vastly different inter-galactic species' not everyone is compatible to produce offspring. Who is compatible with whom can be configured by many means - species' are assigned a species type and species' of the same type are compatible partners. E.g. Apex and Human have the same type and impregnate eachother. Further below in the settings you can also define specific overrides.
+Logically speaking, when cross-breeding vastly different inter-galactic species not everyone is compatible to produce offspring. Who is compatible with whom can be configured by many means - species' are assigned a species type and species' of the same type are compatible partners. E.g. Apex and Human have the same type and impregnate eachother. Further below in the settings you can also define specific overrides.
 
 This setting can disable the compatibility check and make any species successfully impregnate any other species. Same species sex is always compatible.
 </details>
@@ -313,14 +381,21 @@ This setting can disable the compatibility check and make any species successful
 
 Values: Collection of lists of text (`{"fatherSpeciesName": ["motherSpeciesName1", "motherSpeciesName2"]}`)
 
-This table defines which species can impregnate which other species' independent of their species type. Species name "all" can be used as a placeholder for every species.
+This table defines which species can impregnate which other species independent of their species type. Species name "all" can be used as a placeholder for every species, but only as motherSpeciesName.
+</details>
+<details>
+<summary><h3>geneticTable</h3></summary>
+
+Values: Complex (`{"motherSpecies": {"fatherSpecies1": ["childSpecies", "entityType"], "fatherSpecies2": [...], ...}, ...}`)
+
+List defining cross-breeding results. A pair of mother species and father species will result in a baby of a given third species with the given entity type (humanoid, monster, ...) defined here. Can be edited by the user, but is primarily present to allow species creators to define the behavior, so don't worry too much about it.
 </details>
 <details>
 <summary><h3>enablePregnancyHazards</h3></summary>
 
 Values: Boolean (`true` or `false`)
 
-Sexbound Reborn added a negative pregnancy event called "Pregnancy Hazards", aiming to punish players taking pregnancies not serious enough. Logically speaking, not only isn't every intergalactic species genetically compatible with every other race, some of them have so vastly different biological traits that more severe effect can occur. Imagine a Floran, a plant-based lifeform, trying to breed with a Novakid, a gas-/star-based lifeform having extremely high body temperatures. If Pokemon taught us anything, fire is effective against grass and so it's safe to assume filling a pregnant Floran's womb with steaming hot Novakid cum can have lasting consequences.
+Sexbound Reborn added a negative pregnancy event called "Pregnancy Hazards", aiming to punish players taking pregnancies not serious enough. Logically speaking, not only isn't every intergalactic species genetically compatible with every other race, some of them have so vastly different biological traits that more severe effects can occur. Imagine a Floran, a plant-based lifeform, trying to breed with a Novakid, a gas-/star-based lifeform having extremely high body temperatures. If Pokemon taught us anything, fire is effective against grass and so it's safe to assume filling a pregnant Floran's womb with steaming hot Novakid cum can have lasting consequences.
 
 This setting enables the Pregnancy Hazards mechanic whereas unprotected climax into a pregnant partner can cause a forced abortion of said pregnancy.
 </details>
@@ -329,7 +404,7 @@ This setting enables the Pregnancy Hazards mechanic whereas unprotected climax i
 
 Values: Table of Number Tables (`{"climaxingSpeciesName": {"pregnantSpeciesName": Probability}}`, Probability `0.0 - 1.0`)
 
-This nested list defines the probability of a hazard abortion occuring per species combinations. Species name `"default"` is the placeholder for any species.<br>
+This nested list defines the probability of a hazard abortion occuring per species combination. Species name `"default"` is the placeholder for any species.<br>
 Example: `{"default": {"default": 0.1}}` Every species has a 10% chance to abort the pregnancy of any species on unprotected climax.
 Example: `{"novakid": {"default": 0.1, "floran": 0.2}}` A Novakid's cum has a general 10% chance and a 20% chance to abort a Floran's pregnancy.
 </details>
@@ -338,7 +413,7 @@ Example: `{"novakid": {"default": 0.1, "floran": 0.2}}` A Novakid's cum has a ge
 
 Values: Percentage Decimal (`0.0 - 1.0`)
 
-A setting defining a general chance for any birth failing.
+A setting defining a general chance for any birth failing. Incest is punished regardless with an increase by 12.5% to 50% based on severity.
 </details>
 <details>
 <summary><h3>useOSTimeForPregnancies</h3></summary>
@@ -362,6 +437,20 @@ Values: Probability Decimal (`0.0 - 1.0`)
 Like above, this setting defines the final random chance for an impregnation to succeed when a non-player entity is the mother. This seperate setting exists because depending on `enablePeriodCycle` players can have different pregnancy conditions than NPCs, making it more common for NPCs to get pregnant than players. This settings lets you tweak NPCs individually. Depending on the configured arousal gain and loss of NPCs you might want to tweak this setting in order to balance NPC reproduction.
 </details>
 <details>
+<summary><h3>fertilityBonusMult</h3></summary>
+
+Values: Number (`1 - 2`)
+
+Sexbound Reborn 1.1 added increased fertility after successive climaxes. This number defines the multiplier applied to the mother's fertility chance (as defined above), applied the number of times the same father actor has climaxed this session.
+</details>
+<details>
+<summary><h3>fertilityBonusMax</h3></summary>
+
+Values: Percentage Number (`0.1 - 1`)
+
+The defined upper limit for how high the fertility bonus can go.
+</details>
+<details>
 <summary><h3>fertilityMult</h3></summary>
 
 Values: Number (`0.1 - 10`)
@@ -369,32 +458,46 @@ Values: Number (`0.1 - 10`)
 Sexbound Reborn adds new utility items, including the Fertility Pill. This item, when used, temporarily boosts the fertility chance. This setting sets the multiplier applied to the fertility chance of the mother during climax.
 </details>
 <details>
-<summary><h3>termisterCount</h3></summary>
-
-Values: Number (`>0`)
-
-Legacy value 1 to configure the length of pregnancies. Will be removed in the future. This is the number of time a value from `trimesterLength` is rolled to calculate a pregnancy's duration.
-</details>
-<details>
-<summary><h3>trimesterLength</h3></summary>
+<summary><h3>inseminationDecay</h3></summary>
 
 Values: Number Range (`[min, max]`)
 
-Legacy value 2 to configure the length of pregnancies. Will be reworked in the future. This is the range of days for how long a single trimester of the pregnancy can take.
+Tied to the new cum inflation mechanic explained in the climax config section, an actor tracks how much cum has been pumped into them which in turn also drips out when in a non-penetrative position (i.e. their hole isn't "plugged"). This setting determines at which rate the fertility bonus decays when this dripping occurs.
+</details>
+<details>
+<summary><h3>pregnancyLength</h3></summary>
+
+Values: Number Range (`[min, max]`)
+
+Number range defining the possible length of a pregnancy in days, in-game or IRL depending on the `useOSTimeForPregnancies` setting.
 </details>
 <details>
 <summary><h3>enablePeriodCycle</h3></summary>
 
 Values: Boolean (`true` or `false`)
 
-Sexbound Reborn introduces a new, realistic ovulation cycle mechanic for players. With this mechanic activated, pregnancy can only occur during the ovulation period, a timespan of one ingame day with a delay of some days. If not, impregnation can occur during any climax like before. This setting toggles this mechanic.
+Sexbound Reborn introduces a new, realistic ovulation cycle mechanic for players. With this mechanic activated, pregnancy can only occur during the ovulation period, a timespan of one in-game day with a delay of some days. If not, impregnation can occur during any climax like before. This setting toggles this mechanic.
 </details>
 <details>
 <summary><h3>periodCycleLength</h3></summary>
 
 Values: Number Range (`[min, max]`)
 
-Range of in-game days that the delay between ovulation days can take, if `enablePeriodCycle` is activated. Keep in mind, besides the Fertility Pill Sexbound Reborn also adds the Hyperfertility Pill, a somewhat debug item that guarantees impregnation for a short duration. Using the Hyperfertility Pill also skips the ovulation cycle and triggers the ovulation day immediately.
+Range of in-game days that the delay between ovulation days can take, if `enablePeriodCycle` is activated. Keep in mind, besides the Fertility Pill Sexbound Reborn also adds the Hyperfertility Pill, a somewhat debug item that guarantees impregnation for a short duration. Using the Hyperfertility Pill also skips the ovulation cycle and triggers the ovulation day immediately (with a 10 second delay).
+</details>
+<details>
+<summary><h3>multiPregnancyChance</h3></summary>
+
+Values: Percentage Number (`0.0 - 1.0`)
+
+Sexbound Reborn 1.1 introduces *proper* multi-baby pregnancies, whereas one pregnancy can result in the birth of multiple babies like in real-life. This setting determines the chance for this event to occur, calculated as "chance for another baby" with each generated baby. That means at, e.g., 0.1 (10%), there is a 10% chance for twins, a 1% chance for triplets, a 0.1% chance for quadruplets, ... A chance of 0 deactivates this feature.
+</details>
+<details>
+<summary><h3>multiPregnancyLimit</h3></summary>
+
+Values: Number (`1 - 10`)
+
+As mentioned above, Sexbound Reborn 1.1 introduces *proper* multi-baby pregnancies. This setting determines the maximum amount of babies that can be generated in a single pregnancy. Setting this to 1 (or lower) also deactivates the feature, as the first baby is guaranteed and subsequent check aborted.
 </details>
 <details>
 <summary><h3>legacyInfinitePregnancyTest</h3></summary>
@@ -427,7 +530,7 @@ Sexbound Reborn changed it so that players, too, have sextalk. However, this mig
 <details>
 <summary><h2>Subgender Config</h2><br><i><b>sxb_plugin.subgender.config</b> - The config for everything around sub-genders</i></summary>
 
-This plugin is a fully reworked continuation of the old "futanari" plugin, responsible for managing dynamic sub-gender changes at runtime. When enabled, it allows applying main gender restrictions to sub-genders (e.g. only females can become futanari), and temporarily changing an entity's sub-gender based on a status effect applied. While these settings are mostly relevant for modders, you can try and fiddle around with it if you want  to add your own sub-genders.
+This plugin is a fully reworked continuation of the old "futanari" plugin, responsible for managing dynamic sub-gender changes at runtime. When enabled, it allows applying main gender restrictions to sub-genders (e.g. only females can become futanari), and temporarily changing an entity's sub-gender based on a status effect applied. While these settings are mostly relevant for modders, you can try and fiddle around with it if you are adding your own sub-genders.
 
 <details>
 <summary><h3>genderLimitations</h3></summary>
