@@ -19,19 +19,28 @@ Besides patching holes in the logic, Sexbound Reborn most notably changes the en
 And furthermore many, many detail changes here, there and everywhere aiming to make Sexbound a better experience overall. Look into the full changelog for more information.
 
 <hr>
-<h1>Roadmap</h1>
-<details><summary><h2>V1.1</h2>&emsp;-&emsp;<i>Founding Family</i></summary>
+<h1>V1.1</h1>
+The first major update for Sexbound Reborn, focussing on bringing even more life the to the universe - literally, as this update focusses on pregnancies and everything around them even more. Major changes include:
 
-An update further focusing on pregnancies and everything that comes beyond.
-- NPCs having family relations and (anti-)incest mechanics
-- True kid NPCs (no, they are obviously absolutely **NOT** sexually interactable)
-- NPCs reacting to partners and family members
-- In-world birthing animation
-- Multiple children at once
-- Basic baby color genetics
-- Reworked pregnancy management system to enable different types of pregnancies
-- Potential StarExtensions integration for better features
+<details><summary><h3>A Semblance of Family</h3></summary>
+
+The Starbound universe learns the meaning of family - by increasing the means and dangers for creating one. Proper multi-baby pregnancies, reworked birthing process for players, NPCs tracking their parents and mechanics to track and punish incest. Also, how about NPCs addressing their family with different dialogue? How about those kids you press out actually being kids with their own dialogue aswell? That is, if you aren't stricken by the dreaded stillborn chance.
 </details>
+<details><summary><h3>Baby Variety</h3></summary>
+
+SBR 1.1 tries itself at something people always lamented missing: Baby genetics. Babies now try to generate with a color palette (as far as available for this species) resembling their parents. Speaking of specis, cross-breeding mechanics have also been added, so that two species of parents can create a third species child. But it doesn't stop at species, types also play a big role - since I know many of you love themselves some hot Gleep action. So now the necessary means to fully support different pregnancy types, like e.g. eggs, is given. (Now we have to wait for someone to actually use it...)
+</details>
+<details><summary><h3>Lustbound Returns</h3></summary>
+
+Remember that big, beloved mod Lustbound? That adds a shitton of dildos, items and a whole red-light dungeon? With all it's little addon gimmicks? Yeah, exactly that one - the one that was so old and broken even for OG SxB you needed an inofficial "updooted" version! And on top of that, another patch to use it with SBR!
+
+Yeah, that mod is back - and here to stay! As a fully integrated part of SBR 1.1. No need for snooping around threads of inofficial fixes, no need to install and maintain another patch! Just use Lustbound's other addons with SBR 1.1!
+</details>
+
+And furthermore alot of fixes, detail changes and reworks to make the Sexbound experience better and smoother. Look into the full changelog for more information.
+
+<hr>
+<h1>Roadmap</h1>
 <details><summary><h2>V1.2</h2>&emsp;-&emsp;<i>Big Talk</i></summary>
 
 An update focusing on reworking the sextalk system and actor assembly.
@@ -40,3 +49,4 @@ An update focusing on reworking the sextalk system and actor assembly.
 - Rework of the sextalk dialogue file structure to enable dialogue for all scenarios
 - Rework of the actor assembly procress to allow for custom offsets on parts, e.g. to allow for non humanoid races to be supported
 </details>
+<details><summary><h2>v1.3</h2>&emsp;-&emsp;<i>TBA</i></summary></details>
