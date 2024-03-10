@@ -66,7 +66,8 @@ What was previously a lacking combination of "actor role", "actor main gender" a
 - `masturbate_M`: Masturbation with a penis. No strap-ons allowed.
 - `masturbate_F`: Masturbation with a vagina.
 - `toy_vagina`: You're having fun with a fleshlight. You have a dick or strap-on.
-- `toy_dick`: You're having fun with a dildo. If it goes up your butt or vagina is to be determined later.
+- `toy_in_vagina`: You're having fun with a dildo. It currently goes where it's supposed to.
+- `toy_in_ass`: You're having fun with a dildo. It currently goes up your ass.
 - `default`: No idea what the hell you're doing, but I hope it's fun. (Fallback)
 
 ### Actor State
