@@ -1,5 +1,5 @@
 Official list representing the currently proven to be compatible mods for SBR. Will be occasionally updated from [this](https://github.com/ErinaSugino/Starbound-SBR-Mod/discussions/63) thread's feedback on top of official testing.
-> Last updated: **09.11.23 [11/09/23]**<br>
+> Last updated: **06.04.24 [04/06/24]**<br>
 > Last included post: [Link](https://github.com/ErinaSugino/Starbound-SBR-Mod/discussions/63#discussion-5830204)
 
 # Officially Supported
@@ -9,6 +9,7 @@ Official list representing the currently proven to be compatible mods for SBR. W
 - Lustbound Addons `(ADDONS ONLY)`
 - POV Redux `(V4.2.0+)`
 - Teratophilia Scenes `(V0.21+)`
+- Go F- Yourself Properly
 
 - Most Race Compatibility Patches
 - Every other mod that does not alter Sexbound Scripts
@@ -23,8 +24,10 @@ Official list representing the currently proven to be compatible mods for SBR. W
 - *Nothing here yet*
 
 # Verified PARTIALLY Working
-- Sexbound Defeat
-- Go Fuck Yourself Station
+- Sexbound Defeat `(Defeat has always been wonky)`
+- Go Fuck Yourself Station `(Doesn't properly work with sub-genders)`
+- Make The Universe A Cuter Place `(Beak-less Avians explode Starbound in sexnodes)`
+- Vulpes Race for Starbound 1.3 `(Due to a vanilla Starbound issue, Vulpes babies immediately explode)`
 
 # Verified NOT Working
 - *Nothing here yet*
