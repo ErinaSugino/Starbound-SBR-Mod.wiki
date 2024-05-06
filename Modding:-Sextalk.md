@@ -59,7 +59,8 @@ What was previously a lacking combination of "actor role", "actor main gender" a
 - `r_anal`: Anal, but it's your ass. See "r_vaginal".
 - `oral`: "actor"s dick or strap-on is going down "target"s throat.
 - `r_oral`: You're giving a blowjob, but this should never happen as you don't talk when your mouth is full with dick.
-- `cunnilingus`: Like oral, but you can guarantee the "target" has a vagina "actor" is licking.
+- `cunnilingus_vagina`: Like oral, but you can guarantee the "target" has a vagina "actor" is licking.
+- `cunnilingus_ass`: Cunnilingus version that guarantees the "target" does not have a vagina.
 - `r_cunnilingus`: Cunnilingus, but it's your vagina getting eaten out.
 - `boobjob`: Dick or strap-on goes between your boobs.
 - `r_boobjob`: Boobjob, but it's your dick or strap-on.
@@ -149,3 +150,19 @@ Now let's assume you want a bit more control when creating you own dialog. Then 
 For example, `defaultmissionary` contains all default dialog for every scenario. `defaultmissionaryfull` contains the additional racial flavor text. By hooking into the former you get only default dialog that is independant of race, while hooking into the latter gives you the full template that already contains special dialog when encountering certain common species.
 
 Finally, you might have a species like the Glitch, Floran or Fenerox with speech patterns that are greatly different from human speech. No need to load all that useless dialog just to make yourself the work to override every single one of it then. Instead you can make your base `/dialog/sexbound/<language code>/defaultsextalk.config`. This file really just has the bare minimum to fill gaps with none-saying moans and exclamations. (You could also use no base, but I recommend using this fallback placeholder to make sure you have _something_ for scenarios you might missed.)
+
+## The Sweet Sound of Silence
+All these options to make you species' actors *talk* are nice and handy. But what if your species is more of the "silent enjoyer" kind? No talk, just groaning and plowing? Maybe you had done similar before and realized now that the config option "skipMergeDefaultDialog" is gone, which you used before to ensure no default dialog is used.
+
+Yeah, well, patching configs that the user is supposed to edit is a bad idea - so it's now gone! The user now has full control over if he want's unsupported species' to use default dialog or not. But don't worry, there is obviously a new way you can use your creator's authority and tell the player how to enjoy their game:<br>
+The dialog file defined as "default" species is only ever used as a fallback, when **no file for your current species is defined**. So the solution is simple: Just define one that's empty!<br>
+Quite literally, just create an empty file, ideally named something related to the sextalk of your species and ideally located in the "dialog" subdirectory. If you want to look smart and save other people alot of trouble should they, in turn, want to mess with your stuff, fill in atleast the basic patchable structure:
+
+```json
+{
+    "base": null,
+    "content": {}
+}
+```
+
+Now, all you gotta do is patch that dialog file into all the position files as dialog for your species! It exists, so no default will ever be used. It doesn't define a "base" file, so the empty "content" is all we get. In which case, your species' actors will forever stay silent (in dialog)! You can also skip the part where you put it into a language's directory and add `<langcode>` to the path in the position configs in order to apply this silence to all possible languages.
