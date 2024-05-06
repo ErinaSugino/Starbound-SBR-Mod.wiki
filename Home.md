@@ -23,3 +23,5 @@ This is the official wiki for `Sexbound Reborn`. It contains relevant informatio
     - [Modding: Basics](./Modding:-Basics)
     - [Modding: Translations](./Modding:-Translations)
     - [Modding: POV Module](./Modding:-POV)
+    - [Modding: Sextalk](./Modding:-Sextalk)
+    - Modding: Races
