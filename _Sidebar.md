@@ -19,6 +19,6 @@
 &emsp;&emsp;<a href="./Modding:-Translations">Modding: Translations</a><br>
 &emsp;&emsp;<a href="./Modding:-POV">Modding: POV Module</a><br>
 &emsp;&emsp;<a href="./Modding:-Sextalk">Modding: Sextalk</a><br>
-&emsp;&emsp;<span title="In development">Modding: Races</span></a>
+&emsp;&emsp;<a href="./Modding:-Races">Modding: Races</a>
 </details>
 </div>
