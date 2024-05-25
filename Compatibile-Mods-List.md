@@ -1,5 +1,5 @@
 Official list representing the currently proven to be compatible mods for SBR. Will be occasionally updated from [this](https://github.com/ErinaSugino/Starbound-SBR-Mod/discussions/63) thread's feedback on top of official testing.
-> Last updated: **06.04.24 [04/06/24]**<br>
+> Last updated: **25.05.24 [05/25/24]**<br>
 > Last included post: [Link](https://github.com/ErinaSugino/Starbound-SBR-Mod/discussions/63#discussion-5830204)
 
 # Officially Supported
@@ -19,15 +19,16 @@ Official list representing the currently proven to be compatible mods for SBR. W
 - Alluring Toys Co.
 - Sexbound Extended Dialogues
 - Naturally Horny
+- Relayer `(Can still safely install - will do nothing)`
 
 # Verified Working
-- *Nothing here yet*
+- Vulpes Race for Starbound 1.3 `(Works since SBR 1.2)`
+- Make The Universe A Cuter Place `(Works since SBR 1.2)`
 
 # Verified PARTIALLY Working
 - Sexbound Defeat `(Defeat has always been wonky)`
-- Go Fuck Yourself Station `(Doesn't properly work with sub-genders)`
-- Make The Universe A Cuter Place `(Beak-less Avians explode Starbound in sexnodes)`
-- Vulpes Race for Starbound 1.3 `(Due to a vanilla Starbound issue, Vulpes babies immediately explode)`
+- Go F- Yourself Station `(Doesn't properly work with sub-genders)`
 
 # Verified NOT Working
-- *Nothing here yet*
+- Galaxy in Conflict - Sexbound Patch `(Overrides old animation files, breaking since 1.2)`
+- Yoru Factory Sexbound `(Breaks sextalk and defeat mechanics with faulty patches)`
