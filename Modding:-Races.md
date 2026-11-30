@@ -84,15 +84,15 @@ This one is very new, experimental, and probably irrelevant for your normal huma
 I let's you define offsets by which the body or head are moved per position (or in general when using "default") and per role (dominant/submissive/1 or 2). If you need this, you know what that means. Supports different offsets for flipped heads. Structure is:
 ```json
 // For general species-wide offsets:
-{"<position name>": {"body": {<X>,<Y>}, "head": {<X>,<Y>}, "headFlipped": {<X>,<Y>}}}
+{"<position name>": {"body": [<X>,<Y>], "head": [<X>,<Y>], "headFlipped": [<X>,<Y>]}}
 
 // For more specific per-role offsets:
 {"1": {
     "<position name>": 
-        {"body": {<X>,<Y>}, "head": {<X>,<Y>}, "headFlipped": {<X>,<Y>}}}},
+        {"body": [<X>,<Y>], "head": [<X>,<Y>], "headFlipped": [<X>,<Y>]}}},
 {"2": {
     "<position name>": 
-        {"body": {<X>,<Y>}, "head": {<X>,<Y>}, "headFlipped": {<X>,<Y>}}}}
+        {"body": [<X>,<Y>], "head": [<X>,<Y>], "headFlipped": [<X>,<Y>]}}}
 ```
 
 #### Gender data
